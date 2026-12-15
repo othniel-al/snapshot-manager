@@ -40,7 +40,7 @@ serde_json = "1"
 toml = "0.8"
 
 # Hanya untuk GUI
-gtk = { version = "0.18", optional = true }
+gtk = { version = "0.19", optional = true }
 async-channel = { version = "2", optional = true }
 
 [dev-dependencies]
