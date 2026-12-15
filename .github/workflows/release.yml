@@ -1,0 +1,42 @@
+name: Release
+
+# Jalankan dengan: git tag v0.1.0 && git push origin v0.1.0
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-22.04   # glibc lama → .deb kompatibel dengan Ubuntu 22.04, 24.04, dst.
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pasang dependensi sistem
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev pkg-config rsync
+
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Pasang cargo-deb
+        run: cargo install cargo-deb --locked
+
+      - name: Build .deb
+        run: cargo deb
+
+      - name: Checksum
+        run: |
+          cd target/debian
+          sha256sum *.deb > SHA256SUMS
+
+      - name: Buat rilis GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            target/debian/*.deb
+            target/debian/SHA256SUMS

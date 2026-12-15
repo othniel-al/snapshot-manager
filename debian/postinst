@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+STORE=/var/lib/snapshot-manager
+mkdir -p "$STORE/meta" "$STORE/data"
+chmod 755 "$STORE" "$STORE/meta"
+chmod 700 "$STORE/data"
+
+#DEBHELPER#
+exit 0

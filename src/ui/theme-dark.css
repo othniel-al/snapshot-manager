@@ -1,0 +1,27 @@
+/* Tema gelap */
+@define-color sm_bg #14171c;
+@define-color sm_content #181b21;
+@define-color sm_panel #1c2027;
+@define-color sm_sidebar #12151a;
+@define-color sm_card #20242b;
+@define-color sm_border #2c3139;
+@define-color sm_card_hover_border #3d4b68;
+@define-color sm_text #e8eaed;
+@define-color sm_muted #9aa3ae;
+@define-color sm_strong #b6bdc7;
+@define-color sm_accent #8ab4f8;
+@define-color sm_accent_soft #1f2c45;
+@define-color sm_accent_btn #3b82f6;
+@define-color sm_accent_btn_hover #2f73e6;
+@define-color sm_accent_btn_off #2a3a58;
+@define-color sm_on_accent #ffffff;
+@define-color sm_ok #81c995;
+@define-color sm_ok_bg #1e3a2a;
+@define-color sm_tag_bg #2c3139;
+@define-color sm_tag_fg #c5cbd3;
+@define-color sm_warn_bg #3a2f17;
+@define-color sm_warn_fg #f0c978;
+@define-color sm_danger #f28b82;
+@define-color sm_danger_bg #3a2220;
+@define-color sm_danger_off #7a4a47;
+@define-color sm_switch_off #3a4049;

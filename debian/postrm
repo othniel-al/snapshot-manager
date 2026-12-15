@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "purge" ]; then
+    echo "Snapshot Manager: data snapshot di /var/lib/snapshot-manager TIDAK dihapus otomatis."
+    echo "Hapus manual dengan: sudo rm -rf /var/lib/snapshot-manager"
+fi
+
+#DEBHELPER#
+exit 0

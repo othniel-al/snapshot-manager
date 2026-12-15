@@ -1,0 +1,25 @@
+# Konfigurasi Snapshot Manager  (/etc/snapshot-manager/config.toml)
+
+# Buat snapshot otomatis sebelum apt upgrade (juga bisa diubah dari aplikasi).
+auto_snapshot = true
+
+# Jumlah maksimum snapshot OTOMATIS yang disimpan; yang lebih lama dihapus.
+# Snapshot manual tidak pernah dihapus otomatis.
+max_auto_snapshots = 10
+
+# Jarak minimum (menit) antar snapshot otomatis, agar satu sesi apt tidak
+# membuat snapshot ganda.
+min_interval_minutes = 10
+
+# Sertakan /home dalam snapshot dan rollback. Default: tidak (data pribadi aman).
+include_home = false
+
+# Buat snapshot juga saat hanya ada instalasi paket baru (tanpa upgrade).
+snapshot_on_install = false
+
+# Ruang disk kosong minimum (GB) untuk membuat snapshot.
+min_free_gb = 2
+
+# Pola exclude rsync tambahan, contoh:
+# extra_excludes = ["/var/lib/docker/*", "/var/log/journal/*"]
+extra_excludes = []

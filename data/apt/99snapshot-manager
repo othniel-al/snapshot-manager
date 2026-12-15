@@ -1,0 +1,5 @@
+// Snapshot Manager: buat snapshot otomatis sebelum apt memasang/memperbarui paket.
+// Hook dijalankan sebagai root oleh apt. Perilaku diatur di /etc/snapshot-manager/config.toml
+// (auto_snapshot = true/false). Kegagalan hook TIDAK menggagalkan apt (|| true).
+DPkg::Pre-Install-Pkgs { "/usr/libexec/snapshot-manager/snapshot-manager-helper apt-hook || true"; };
+DPkg::Tools::Options::/usr/libexec/snapshot-manager/snapshot-manager-helper::Version "2";

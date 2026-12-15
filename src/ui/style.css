@@ -1,0 +1,161 @@
+/* Snapshot Manager — gaya dasar. Warna ada di theme-light.css / theme-dark.css. */
+
+window.sm-window { background-color: @sm_bg; color: @sm_text; }
+
+headerbar.sm-header {
+  background-image: none; background-color: @sm_sidebar; color: @sm_text;
+  border-bottom: 1px solid @sm_border; box-shadow: none;
+}
+headerbar.sm-header .title { color: @sm_text; font-weight: bold; }
+headerbar.sm-header button.titlebutton {
+  background-image: none; background-color: transparent; color: @sm_muted;
+  border: none; box-shadow: none; text-shadow: none;
+}
+headerbar.sm-header button.titlebutton:hover { color: @sm_text; background-color: alpha(@sm_text, 0.08); }
+
+scrolledwindow.sm-scroll, scrolledwindow.sm-scroll viewport { background-color: transparent; background-image: none; }
+
+/* ---------- Menu samping ---------- */
+.sidebar { background-color: @sm_sidebar; border-right: 1px solid @sm_border; padding: 12px 8px; }
+
+button.nav {
+  background-image: none; background-color: transparent; color: @sm_muted;
+  border: none; border-radius: 12px; padding: 10px 12px;
+  font-size: 15px; font-weight: bold; box-shadow: none; text-shadow: none;
+}
+button.nav:hover { background-color: alpha(@sm_accent, 0.10); color: @sm_text; }
+button.nav.active { background-color: alpha(@sm_accent, 0.18); color: @sm_accent; }
+.sidebar-sep { background-color: @sm_border; min-height: 1px; margin: 6px 4px; }
+
+/* ---------- Halaman ---------- */
+.left-pane { background-color: @sm_content; padding: 24px; }
+.right-pane { background-color: @sm_panel; border-left: 1px solid @sm_border; padding: 24px; }
+
+.page-title { font-size: 28px; font-weight: 800; color: @sm_text; }
+.page-subtitle { font-size: 15px; color: @sm_muted; }
+
+.card { background-color: @sm_card; border: 1px solid @sm_border; border-radius: 16px; }
+.card-title { font-size: 17px; font-weight: bold; color: @sm_text; }
+.card-subtitle { font-size: 14px; color: @sm_muted; }
+.state-on { font-size: 15px; font-weight: bold; color: @sm_ok; }
+.state-off { font-size: 15px; font-weight: bold; color: @sm_muted; }
+
+switch {
+  min-width: 56px; min-height: 30px; border-radius: 16px;
+  background-image: none; background-color: @sm_switch_off; color: @sm_muted;
+  border: 1px solid @sm_border; box-shadow: none; text-shadow: none;
+}
+switch:checked { background-color: @sm_accent_btn; border-color: @sm_accent_btn; color: @sm_on_accent; }
+switch:disabled { opacity: 0.6; }
+switch slider {
+  border-radius: 14px; min-width: 26px; min-height: 26px;
+  background-image: none; background-color: #ffffff; border: none;
+}
+
+button.back {
+  background-image: none; background-color: transparent; color: @sm_accent;
+  border: none; border-radius: 10px; padding: 6px 10px; font-weight: bold;
+  box-shadow: none; text-shadow: none;
+}
+button.back:hover { background-color: alpha(@sm_accent, 0.12); }
+
+button.outline {
+  background-image: none; background-color: @sm_card; color: @sm_accent;
+  border: 2px solid @sm_accent; border-radius: 14px; padding: 10px 20px;
+  font-size: 16px; font-weight: bold; box-shadow: none; text-shadow: none;
+}
+button.outline:hover { background-color: @sm_accent_soft; }
+button.outline:disabled { opacity: 0.5; }
+
+button.seg {
+  background-image: none; background-color: @sm_card; color: @sm_muted;
+  border: 2px solid @sm_border; border-radius: 12px; padding: 10px 18px;
+  font-size: 15px; font-weight: bold; box-shadow: none; text-shadow: none;
+}
+button.seg:hover { border-color: @sm_card_hover_border; color: @sm_text; }
+button.seg.selected { background-color: @sm_accent_soft; border-color: @sm_accent; color: @sm_accent; }
+
+/* ---------- Daftar snapshot ---------- */
+list.snap-list, list.snap-list row { background: transparent; }
+list.snap-list row { padding: 0; margin: 0 0 12px 0; border: none; outline: none; }
+list.snap-list row:selected { background: transparent; }
+list.snap-list row:focus { outline: none; }
+
+.snap-card {
+  background-color: @sm_card; border: 2px solid @sm_border; border-radius: 16px; padding: 14px 18px;
+}
+list.snap-list row:hover .snap-card { border-color: @sm_card_hover_border; }
+list.snap-list row:selected .snap-card { background-color: @sm_accent_soft; border-color: @sm_accent; }
+
+.icon-wrap {
+  background-color: @sm_card; border: 1px solid @sm_border; border-radius: 12px;
+  min-width: 46px; min-height: 46px; color: @sm_accent;
+}
+.snap-title { font-size: 18px; font-weight: bold; color: @sm_text; }
+.snap-date { font-size: 15px; color: @sm_muted; }
+.snap-size { font-size: 16px; color: @sm_muted; }
+
+.badge { border-radius: 999px; padding: 4px 14px; font-size: 14px; font-weight: bold; }
+.badge-auto { background-color: @sm_ok_bg; color: @sm_ok; }
+.badge-manual { background-color: @sm_tag_bg; color: @sm_tag_fg; }
+
+.placeholder { font-size: 15px; color: @sm_muted; padding: 28px; }
+
+/* ---------- Panel detail ---------- */
+.section-label { font-size: 14px; font-weight: bold; letter-spacing: 1px; color: @sm_strong; }
+.detail-name { font-size: 26px; font-weight: 800; color: @sm_text; }
+.detail-key { font-size: 16px; color: @sm_muted; }
+.detail-val { font-size: 16px; font-weight: 500; color: @sm_text; }
+separator { background-color: @sm_border; min-height: 1px; }
+
+.warning-box { background-color: @sm_warn_bg; border-radius: 14px; padding: 16px 18px; }
+.warning-text { font-size: 15px; color: @sm_warn_fg; }
+
+button.primary {
+  background-image: none; background-color: @sm_accent_btn; color: @sm_on_accent; border: none;
+  border-radius: 14px; padding: 16px; font-size: 17px; font-weight: bold;
+  box-shadow: none; text-shadow: none;
+}
+button.primary:hover { background-color: @sm_accent_btn_hover; }
+button.primary:disabled { background-color: @sm_accent_btn_off; color: alpha(@sm_on_accent, 0.7); }
+
+button.danger-outline {
+  background-image: none; background-color: @sm_card; color: @sm_danger;
+  border: 1px solid @sm_border; border-radius: 14px; padding: 16px; font-size: 17px;
+  font-weight: bold; box-shadow: none; text-shadow: none;
+}
+button.danger-outline:hover { background-color: @sm_danger_bg; }
+button.danger-outline:disabled { color: @sm_danger_off; }
+
+/* ---------- Tentang ---------- */
+.about-title { font-size: 26px; font-weight: 800; color: @sm_text; }
+.about-version { font-size: 15px; color: @sm_muted; }
+.about-logo { background-color: @sm_accent_soft; border-radius: 20px; min-width: 72px; min-height: 72px; color: @sm_accent; }
+button.link { background-image: none; background-color: transparent; border: none; box-shadow: none; padding: 4px 0; }
+button.link, button.link label { color: @sm_accent; }
+
+/* ---------- Dialog ---------- */
+.sm-dialog { background-color: @sm_card; color: @sm_text; }
+.progress-title { font-size: 17px; font-weight: bold; color: @sm_text; }
+.progress-status { color: @sm_muted; }
+
+/* ---------- Jendela sempit: kurangi jarak & ukuran huruf ---------- */
+window.compact .left-pane, window.compact .right-pane { padding: 14px; }
+window.compact .page-title { font-size: 22px; }
+window.compact .page-subtitle { font-size: 13px; }
+window.compact .detail-name, window.compact .about-title { font-size: 21px; }
+window.compact .snap-card { padding: 10px 12px; }
+window.compact .snap-title { font-size: 16px; }
+window.compact .snap-date, window.compact .snap-size { font-size: 13px; }
+window.compact .badge { padding: 3px 10px; font-size: 12px; }
+window.compact .icon-wrap { min-width: 38px; min-height: 38px; }
+window.compact button.outline { padding: 8px 14px; font-size: 14px; }
+window.compact button.primary, window.compact button.danger-outline { padding: 11px; font-size: 15px; }
+window.compact .card-title { font-size: 15px; }
+window.compact .card-subtitle { font-size: 13px; }
+window.compact .sidebar { padding: 8px 6px; }
+
+/* ---------- Halaman Pengaturan / Tentang ---------- */
+.page-bg { background-color: @sm_content; }
+.page-pad { padding: 24px; }
+window.compact .page-pad { padding: 14px; }

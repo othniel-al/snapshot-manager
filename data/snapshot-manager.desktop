@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Snapshot Manager
+GenericName=Manajer Snapshot Sistem
+Name[id]=Snapshot Manager
+GenericName[id]=Manajer Snapshot Sistem
+Comment=Buat snapshot sistem dan kembalikan (rollback) bila terjadi masalah
+Comment[id]=Buat snapshot sistem dan kembalikan (rollback) bila terjadi masalah
+Exec=snapshot-manager
+Icon=snapshot-manager
+Terminal=false
+Categories=System;Settings;GTK;
+Keywords=snapshot;backup;rollback;restore;cadangan;pemulihan;
+StartupNotify=true
+StartupWMClass=snapshot-manager

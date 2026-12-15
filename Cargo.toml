@@ -1,0 +1,87 @@
+[package]
+name = "snapshot-manager"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.76"
+description = "Manajer snapshot sistem untuk Ubuntu XFCE (rsync + hardlink), dengan rollback dan snapshot otomatis sebelum apt upgrade"
+authors = ["othniel-al"]
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/othniel-al/snapshot-manager"
+keywords = ["snapshot", "backup", "rollback", "ubuntu", "xfce"]
+categories = ["command-line-utilities"]
+
+[lib]
+name = "snapshot_manager"
+path = "src/lib.rs"
+
+# Aplikasi GUI (berjalan sebagai user biasa)
+[[bin]]
+name = "snapshot-manager"
+path = "src/main.rs"
+required-features = ["gui"]
+
+# Helper berhak akses root (dipanggil lewat pkexec dan hook apt)
+[[bin]]
+name = "snapshot-manager-helper"
+path = "src/bin/helper.rs"
+
+[features]
+default = ["gui"]
+gui = ["dep:gtk", "dep:async-channel"]
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4", features = ["derive"] }
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# Hanya untuk GUI
+gtk = { version = "0.18", optional = true }
+async-channel = { version = "2", optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+# ---------------------------------------------------------------------------
+# Paket .deb  (dibuat dengan: cargo deb)
+# ---------------------------------------------------------------------------
+[package.metadata.deb]
+name = "snapshot-manager"
+maintainer = "othniel-al <othniel-al@users.noreply.github.com>"
+copyright = "2026, Snapshot Manager Contributors"
+license-file = ["LICENSE", "0"]
+section = "admin"
+priority = "optional"
+depends = "$auto, rsync, pkexec | policykit-1"
+recommends = "adwaita-icon-theme"
+extended-description = """\
+Snapshot Manager adalah aplikasi GTK3 yang ringan untuk Ubuntu XFCE.
+Membuat snapshot sistem berbasis rsync + hardlink (hemat ruang), menampilkan
+riwayat snapshot, melakukan rollback, serta otomatis membuat snapshot sebelum
+menjalankan apt upgrade."""
+maintainer-scripts = "debian/"
+assets = [
+    ["target/release/snapshot-manager", "usr/bin/", "755"],
+    ["target/release/snapshot-manager-helper", "usr/libexec/snapshot-manager/", "755"],
+    ["data/snapshot-manager.desktop", "usr/share/applications/", "644"],
+    ["data/icons/snapshot-manager.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["data/polkit/id.snapshotmanager.helper.policy", "usr/share/polkit-1/actions/", "644"],
+    ["data/apt/99snapshot-manager", "etc/apt/apt.conf.d/", "644"],
+    ["data/config.toml", "etc/snapshot-manager/", "644"],
+    ["README.md", "usr/share/doc/snapshot-manager/README.md", "644"],
+]
+conf-files = [
+    "/etc/snapshot-manager/config.toml",
+    "/etc/apt/apt.conf.d/99snapshot-manager",
+]
