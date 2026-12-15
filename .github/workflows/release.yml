@@ -12,7 +12,7 @@ jobs:
   release:
     runs-on: ubuntu-22.04   # glibc lama → .deb kompatibel dengan Ubuntu 22.04, 24.04, dst.
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Pasang dependensi sistem
         run: |
